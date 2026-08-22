@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh sách chuyến bay — TravelViet</title>
+  <meta name="description" content="Tìm kiếm và so sánh giá vé máy bay từ các hãng hàng không hàng đầu cùng TravelViet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-brand">
+        ✈ Du Lịch Việt <span>TravelViet</span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="flights.html" class="nav-link active">Vé máy bay</a>
+        <a href="tours.html" class="nav-link">Tour du lịch</a>
+        <a href="my-bookings.html" class="nav-link">Vé của tôi</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="cart-button-link" aria-label="Giỏ hàng">
+          🛒
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <div id="header-user-actions"></div>
+        <button class="mobile-menu-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb-nav">
+    <div class="container">
+      <ul class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+        <li class="breadcrumb-separator">/</li>
+        <li class="breadcrumb-item active">Tìm vé máy bay</li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="section">
+    <div class="container">
+      <!-- Search Summary Box -->
+      <div id="search-summary-box"></div>
+
+      <div style="display: grid; grid-template-columns: 280px 1fr; gap: 2rem; align-items: start;">
+        <!-- Left Filter Sidebar -->
+        <aside class="filter-card">
+          <div class="filter-header">
+            <h3 class="filter-title">Bộ lọc tìm kiếm</h3>
+            <button id="reset-filters-btn" class="btn btn-sm btn-secondary" style="font-size: 0.75rem;">Xóa bộ lọc</button>
+          </div>
+
+          <!-- Keyword Search -->
+          <div class="filter-group">
+            <label class="filter-group-title" for="flight-search-input">Tìm chuyến bay</label>
+            <input type="text" id="flight-search-input" class="form-control" placeholder="Số hiệu, thành phố, hãng..." />
+          </div>
+
+          <!-- Price Sort -->
+          <div class="filter-group">
+            <label class="filter-group-title" for="filter-price-sort">Sắp xếp theo giá</label>
+            <select id="filter-price-sort" class="form-control">
+              <option value="">Mặc định</option>
+              <option value="asc">Giá: Thấp đến Cao</option>
+              <option value="desc">Giá: Cao đến Thấp</option>
+            </select>
+          </div>
+
+          <!-- Trip Type -->
+          <div class="filter-group">
+            <div class="filter-group-title">Loại hành trình</div>
+            <label class="filter-option">
+              <input type="radio" name="filter_trip_type" value="roundtrip" />
+              <span>Khứ hồi</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="filter_trip_type" value="oneway" />
+              <span>Một chiều</span>
+            </label>
+          </div>
+
+          <!-- Direct flight -->
+          <div class="filter-group">
+            <div class="filter-group-title">Số điểm dừng</div>
+            <label class="filter-option">
+              <input type="checkbox" id="filter-direct-only" />
+              <span>Chỉ bay thẳng (0 điểm dừng)</span>
+            </label>
+          </div>
+
+          <!-- Cabin -->
+          <div class="filter-group">
+            <div class="filter-group-title">Hạng ghế</div>
+            <label class="filter-option">
+              <input type="checkbox" name="filter_cabin" value="economy" />
+              <span>Phổ thông (Economy)</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" name="filter_cabin" value="business" />
+              <span>Thương gia (Business)</span>
+            </label>
+          </div>
+
+          <!-- Departure Time -->
+          <div class="filter-group">
+            <div class="filter-group-title">Khung giờ cất cánh</div>
+            <label class="filter-option">
+              <input type="radio" name="filter_time" value="morning" />
+              <span>Sáng sớm (05:00 - 12:00)</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="filter_time" value="afternoon" />
+              <span>Buổi chiều (12:00 - 18:00)</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="filter_time" value="evening" />
+              <span>Buổi tối (18:00 - 24:00)</span>
+            </label>
+          </div>
+
+          <!-- Airlines -->
+          <div class="filter-group">
+            <div class="filter-group-title">Hãng hàng không</div>
+            <div id="filter-airlines-list">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Results -->
+        <div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+            <h2 style="font-size: 1.35rem; font-weight: 800;">Kết quả chuyến bay</h2>
+            <span id="flights-count-badge" class="badge badge-primary" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">
+              Đang tải...
+            </span>
+          </div>
+
+          <!-- Flights List -->
+          <div id="flights-list-container">
+            <!-- Populated via JS -->
+          </div>
+
+          <!-- Pagination -->
+          <div id="flights-pagination" class="pagination"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 Du Lịch Việt — TravelViet. Tất cả quyền được bảo lưu.</div>
+        <div>Hỗ trợ khách hàng: 1900 6868</div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module">
+    import { initFlightsPage } from './js/flights.js';
+    document.addEventListener('DOMContentLoaded', () => {
+      initFlightsPage();
+    });
+  </script>
+</body>
+</html>

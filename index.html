@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Du Lịch Việt — TravelViet | Vé máy bay & Tour du lịch trọn gói</title>
+  <meta name="description" content="Khám phá Việt Nam và thế giới cùng TravelViet. Đặt vé máy bay giá tốt, tour du lịch trọn gói chất lượng cao." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-brand">
+        ✈ Du Lịch Việt <span>TravelViet</span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active">Trang chủ</a>
+        <a href="flights.html" class="nav-link">Vé máy bay</a>
+        <a href="tours.html" class="nav-link">Tour du lịch</a>
+        <a href="#airlines-section" class="nav-link">Hãng hàng không</a>
+        <a href="my-bookings.html" class="nav-link">Vé của tôi</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="cart-button-link" aria-label="Giỏ hàng">
+          🛒
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <div id="header-user-actions"></div>
+        <button class="mobile-menu-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-content">
+      <h1 class="hero-title">Khám phá Việt Nam và thế giới cùng TravelViet</h1>
+      <p class="hero-subtitle">Tìm chuyến bay giá ưu đãi, tour du lịch trọn gói và hành trình phù hợp nhất với bạn.</p>
+    </div>
+  </section>
+
+  <!-- Search Card Overlay -->
+  <div class="container hero-search-wrapper">
+    <div class="search-card">
+      <form id="hero-flight-search-form">
+        <div class="search-tabs">
+          <label class="search-tab-item">
+            <input type="radio" name="trip_type" value="roundtrip" checked />
+            <span>Khứ hồi</span>
+          </label>
+          <label class="search-tab-item">
+            <input type="radio" name="trip_type" value="oneway" />
+            <span>Một chiều</span>
+          </label>
+        </div>
+
+        <div class="search-form-grid">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="search-from">Điểm khởi hành</label>
+            <select id="search-from" class="form-control" required>
+              <!-- Populated via JS -->
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="search-to">Điểm đến</label>
+            <select id="search-to" class="form-control" required>
+              <!-- Populated via JS -->
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="search-departure-date">Ngày đi</label>
+            <input type="date" id="search-departure-date" class="form-control" required />
+          </div>
+
+          <div class="form-group" id="return-date-group" style="margin-bottom: 0;">
+            <label class="form-label" for="search-return-date">Ngày về</label>
+            <input type="date" id="search-return-date" class="form-control" />
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <button type="submit" class="btn btn-accent btn-block" style="height: 42px;">
+              🔍 Tìm Kiếm
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Featured Tours Section (Exactly 8 tours) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Tour du lịch nổi bật</h2>
+        <p class="section-subtitle">Tuyển chọn các hành trình hấp dẫn nhất trong nước và quốc tế với dịch vụ đẳng cấp.</p>
+      </div>
+
+      <div id="featured-tours-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem;">
+        <!-- Populated via JS (8 tours) -->
+      </div>
+
+      <div style="text-align: center; margin-top: 2.5rem;">
+        <a href="tours.html" class="btn btn-secondary btn-lg">Xem tất cả tour du lịch →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Airlines Section -->
+  <section id="airlines-section" class="section section-soft">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Đối tác hàng không hàng đầu</h2>
+        <p class="section-subtitle">TravelViet hợp tác cùng các hãng hàng không uy tín mang lại chuyến bay an toàn và tiện nghi.</p>
+      </div>
+
+      <div id="airlines-grid" class="airline-grid">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Travel Inspiration / Benefits -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Tại sao chọn TravelViet?</h2>
+        <p class="section-subtitle">Chúng tôi đồng hành cùng bạn trên mọi nẻo đường với sự tận tâm và cam kết chất lượng.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon-box">🌟</div>
+          <h3>Dịch vụ chuẩn 4 - 5 sao</h3>
+          <p>Hệ thống đối tác khách sạn, du thuyền và hãng hàng không được tuyển chọn khắt khe nhất.</p>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon-box">🏷</div>
+          <h3>Giá tốt & Minh bạch</h3>
+          <p>Giá hiển thị luôn là giá trọn gói, không phụ phí ẩn, cam kết cạnh tranh hàng đầu thị trường.</p>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon-box">⚡</div>
+          <h3>Đặt chỗ nhanh chóng</h3>
+          <p>Quy trình tìm kiếm, chọn vé và giữ chỗ tức thì trong vòng 2 phút trên mọi thiết bị.</p>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon-box">🎧</div>
+          <h3>Hỗ trợ 24/7 tận tâm</h3>
+          <p>Đội ngũ chuyên viên tư vấn nhiệt tình luôn sẵn sàng giải đáp mọi thắc mắc của bạn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="section" style="background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%); color: #ffffff; text-align: center;">
+    <div class="container">
+      <h2 style="color: #ffffff; margin-bottom: 1rem; font-size: 2.2rem;">Sẵn sàng cho chuyến du lịch tiếp theo?</h2>
+      <p style="opacity: 0.9; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+        Đăng ký nhận thông tin khuyến mãi chuyến bay và tour du lịch hấp dẫn độc quyền từ TravelViet.
+      </p>
+      <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+        <a href="flights.html" class="btn btn-accent btn-lg">Tìm vé máy bay ngay</a>
+        <a href="tours.html" class="btn btn-secondary btn-lg">Khám phá các tour</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">✈ Du Lịch Việt <span>TravelViet</span></div>
+          <p style="line-height: 1.7; margin-bottom: 1.5rem;">
+            Nền tảng đặt vé máy bay và tour du lịch hàng đầu Việt Nam. Khám phá vẻ đẹp bất tận cùng hàng triệu du khách.
+          </p>
+          <div>
+            <strong>Hotline:</strong> 1900 6868 (24/7)<br />
+            <strong>Email:</strong> support@travelviet.demo
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Về TravelViet</div>
+          <div class="footer-links">
+            <a href="index.html">Trang chủ</a>
+            <a href="flights.html">Vé máy bay</a>
+            <a href="tours.html">Tour du lịch</a>
+            <a href="#airlines-section">Hãng hàng không</a>
+            <a href="cart.html">Giỏ hàng</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Chính sách</div>
+          <div class="footer-links">
+            <a href="javascript:void(0)">Điều khoản dịch vụ</a>
+            <a href="javascript:void(0)">Chính sách bảo mật</a>
+            <a href="javascript:void(0)">Quy định hoàn hủy vé</a>
+            <a href="javascript:void(0)">Bảo hiểm du lịch</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Tài khoản & Quản trị</div>
+          <div class="footer-links">
+            <a href="login.html">Đăng nhập khách hàng</a>
+            <a href="register.html">Đăng ký thành viên</a>
+            <a href="forgot-password.html">Quên mật khẩu</a>
+            <a href="admin/index.html">Khu vực Quản trị (Admin)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Du Lịch Việt — TravelViet. Tất cả quyền được bảo lưu. (Demo Client-side Architecture)</div>
+        <div>Thiết kế phục vụ dự án kiểm thử Antigravity</div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module">
+    import { getAirports, getFeaturedTours, getAirlines } from './js/data.js';
+    import { formatVND, formatDateVN, escapeHTML } from './js/utils.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Populate Airports dropdowns
+      const airports = getAirports();
+      const fromSelect = document.getElementById('search-from');
+      const toSelect = document.getElementById('search-to');
+
+      const options = airports.map(a => `<option value="${a.code}">${escapeHTML(a.city)} (${escapeHTML(a.code)})</option>`).join('');
+      if (fromSelect && toSelect) {
+        fromSelect.innerHTML = options;
+        toSelect.innerHTML = options;
+        fromSelect.value = 'SGN';
+        toSelect.value = 'HAN';
+      }
+
+      // Default dates
+      const depDateInput = document.getElementById('search-departure-date');
+      const retDateInput = document.getElementById('search-return-date');
+      const today = new Date();
+      const depDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 14);
+      const retDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 19);
+
+      if (depDateInput) depDateInput.value = depDate.toISOString().split('T')[0];
+      if (retDateInput) retDateInput.value = retDate.toISOString().split('T')[0];
+
+      // Handle trip type toggle
+      const returnGroup = document.getElementById('return-date-group');
+      document.querySelectorAll('input[name="trip_type"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          if (returnGroup) {
+            returnGroup.style.display = e.target.value === 'roundtrip' ? 'block' : 'none';
+          }
+        });
+      });
+
+      // Handle form search
+      const searchForm = document.getElementById('hero-flight-search-form');
+      if (searchForm) {
+        searchForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const from = fromSelect.value;
+          const to = toSelect.value;
+          const dep = depDateInput.value;
+          const ret = retDateInput.value;
+          const type = document.querySelector('input[name="trip_type"]:checked').value;
+
+          if (from === to) {
+            alert('Điểm khởi hành và điểm đến không thể trùng nhau!');
+            return;
+          }
+
+          if (type === 'roundtrip' && ret && ret < dep) {
+            alert('Ngày về không thể sớm hơn ngày khởi hành!');
+            return;
+          }
+
+          let url = `flights.html?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&departure=${encodeURIComponent(dep)}&type=${encodeURIComponent(type)}`;
+          if (type === 'roundtrip' && ret) {
+            url += `&return=${encodeURIComponent(ret)}`;
+          }
+          window.location.href = url;
+        });
+      }
+
+      // 2. Render Featured Tours (Exactly 8)
+      const featured = getFeaturedTours(8);
+      const toursGrid = document.getElementById('featured-tours-grid');
+      if (toursGrid) {
+        toursGrid.innerHTML = featured.map(tour => `
+          <div class="tour-card">
+            <div class="tour-thumb-wrapper">
+              <img src="${escapeHTML(tour.thumbnail_url)}" alt="${escapeHTML(tour.name)}" class="tour-thumb-img" loading="lazy" />
+              <span class="tour-operator-tag">${escapeHTML(tour.operator_name || 'TravelViet')}</span>
+              <span class="tour-duration-tag">${tour.days}N${tour.nights}Đ</span>
+            </div>
+            <div class="tour-content">
+              <h3 class="tour-title">
+                <a href="tour-detail.html?id=${tour.id}">${escapeHTML(tour.name)}</a>
+              </h3>
+              <div class="tour-meta">
+                <div class="tour-meta-item">📍 Khởi hành: <strong>${escapeHTML(tour.departure_point)}</strong></div>
+                <div class="tour-meta-item">📅 Ngày đi: ${tour.departure_date ? formatDateVN(tour.departure_date) : 'Hàng ngày'}</div>
+                <div class="tour-meta-item">✈ ${escapeHTML(tour.airline ? tour.airline.name : 'Đang cập nhật')}</div>
+              </div>
+              <div class="tour-footer">
+                <div class="tour-price-box">
+                  <span class="tour-price-label">Giá trọn gói từ</span>
+                  <span class="tour-price-value">${formatVND(tour.price)}</span>
+                </div>
+                <a href="tour-detail.html?id=${tour.id}" class="btn btn-accent btn-sm">Xem chi tiết</a>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 3. Render Airlines
+      const airlines = getAirlines();
+      const airlinesGrid = document.getElementById('airlines-grid');
+      if (airlinesGrid) {
+        airlinesGrid.innerHTML = airlines.map(a => `
+          <a href="flights.html?airline=${a.id}" class="airline-card">
+            <img src="${escapeHTML(a.logo_url)}" alt="${escapeHTML(a.name)}" loading="lazy" />
+            <span>${escapeHTML(a.name)}</span>
+          </a>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>

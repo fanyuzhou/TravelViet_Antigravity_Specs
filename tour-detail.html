@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi tiết tour du lịch — TravelViet</title>
+  <meta name="description" content="Chi tiết lịch trình, giá vé và dịch vụ tour du lịch trọn gói cùng TravelViet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-brand">
+        ✈ Du Lịch Việt <span>TravelViet</span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="flights.html" class="nav-link">Vé máy bay</a>
+        <a href="tours.html" class="nav-link active">Tour du lịch</a>
+        <a href="my-bookings.html" class="nav-link">Vé của tôi</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="cart-button-link" aria-label="Giỏ hàng">
+          🛒
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <div id="header-user-actions"></div>
+        <button class="mobile-menu-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb-nav">
+    <div class="container">
+      <ul class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+        <li class="breadcrumb-separator">/</li>
+        <li class="breadcrumb-item"><a href="tours.html">Tour du lịch</a></li>
+        <li class="breadcrumb-separator">/</li>
+        <li id="breadcrumb-tour-title" class="breadcrumb-item active">Chi tiết tour</li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Tour Details Content -->
+  <main class="section">
+    <div class="container">
+      <div id="tour-detail-container">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 Du Lịch Việt — TravelViet. Tất cả quyền được bảo lưu.</div>
+        <div>Hotline đặt tour: 1900 6868</div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module">
+    import { getTourById } from './js/data.js';
+    import { addToCart } from './js/cart.js';
+    import { formatVND, formatDateVN, getQueryParams, escapeHTML } from './js/utils.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = getQueryParams();
+      const tourId = params.id;
+      const container = document.getElementById('tour-detail-container');
+      const breadcrumbEl = document.getElementById('breadcrumb-tour-title');
+
+      if (!tourId) {
+        container.innerHTML = `<div class="empty-state"><h3>Không tìm thấy tour</h3><p><a href="tours.html" class="btn btn-primary">Quay lại danh sách tour</a></p></div>`;
+        return;
+      }
+
+      const tour = getTourById(tourId);
+      if (!tour) {
+        container.innerHTML = `<div class="empty-state"><h3>Tour không tồn tại hoặc đã hết hạn</h3><p><a href="tours.html" class="btn btn-primary">Quay lại danh sách tour</a></p></div>`;
+        return;
+      }
+
+      if (breadcrumbEl) {
+        breadcrumbEl.textContent = tour.name;
+      }
+
+      let travelerCount = 1;
+
+      const renderTour = () => {
+        const services = tour.services_json ? (typeof tour.services_json === 'string' ? JSON.parse(tour.services_json) : tour.services_json) : [];
+        const itineraries = tour.itineraries || [
+          { day_number: 1, title: 'Ngày 1: Khởi hành & Tham quan điểm đến', description: 'Xe và hướng dẫn viên đón đoàn tại điểm hẹn, di chuyển đến khách sạn và khám phá các điểm tham quan nổi bật.' },
+          { day_number: 2, title: 'Ngày 2: Trải nghiệm văn hóa & Danh thắng', description: 'Thưởng thức bữa sáng buffet, tham gia các hoạt động trải nghiệm đặc sắc và thưởng thức ẩm thực địa phương.' },
+          { day_number: 3, title: 'Ngày 3: Tự do mua sắm & Kết thúc hành trình', description: 'Tự do mua sắm đặc sản làm quà lưu niệm. Xe tiễn đoàn ra sân bay/điểm đón ban đầu.' }
+        ];
+
+        container.innerHTML = `
+          <div class="detail-layout-grid">
+            <!-- Left Main Content -->
+            <div class="detail-main-content">
+              <!-- Tour Hero Banner -->
+              <div class="detail-hero-banner">
+                <img src="${escapeHTML(tour.thumbnail_url)}" alt="${escapeHTML(tour.name)}" class="detail-hero-img" />
+              </div>
+
+              <!-- Tour Header Details -->
+              <div style="background: #ffffff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm);">
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
+                  <span class="badge badge-accent">${tour.days} Ngày ${tour.nights} Đêm</span>
+                  <span class="badge badge-primary">Nhà tổ chức: ${escapeHTML(tour.operator_name || 'TravelViet')}</span>
+                </div>
+                <h1 style="font-size: 1.75rem; font-weight: 800; line-height: 1.3; margin-bottom: 1rem;">
+                  ${escapeHTML(tour.name)}
+                </h1>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; background: var(--color-bg-soft); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); margin-top: 1rem;">
+                  <div>
+                    <span style="font-size: 0.75rem; color: var(--color-muted);">📍 Điểm khởi hành:</span>
+                    <div style="font-weight: 700;">${escapeHTML(tour.departure_point)}</div>
+                  </div>
+                  <div>
+                    <span style="font-size: 0.75rem; color: var(--color-muted);">🎯 Điểm đến:</span>
+                    <div style="font-weight: 700;">${escapeHTML(tour.destination)}</div>
+                  </div>
+                  <div>
+                    <span style="font-size: 0.75rem; color: var(--color-muted);">📅 Ngày khởi hành:</span>
+                    <div style="font-weight: 700;">${tour.departure_date ? formatDateVN(tour.departure_date) : 'Khởi hành hàng tuần'}</div>
+                  </div>
+                  <div>
+                    <span style="font-size: 0.75rem; color: var(--color-muted);">✈ Hãng hàng không:</span>
+                    <div style="font-weight: 700;">${escapeHTML(tour.airline ? tour.airline.name : 'Đang cập nhật')}</div>
+                  </div>
+                </div>
+
+                <div style="margin-top: 1.5rem; line-height: 1.7; color: var(--color-text-secondary);">
+                  <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--color-text);">Tổng quan chuyến đi</h3>
+                  <p>${escapeHTML(tour.description || 'Chuyến du lịch chất lượng cao được thiết kế trọn gói mang đến cho quý khách những trải nghiệm thư giãn và ý nghĩa nhất.')}</p>
+                </div>
+              </div>
+
+              <!-- Day-by-Day Itinerary -->
+              <div style="background: #ffffff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm);">
+                <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1.5rem; color: var(--color-text);">Lịch trình chi tiết từng ngày</h2>
+                
+                <div class="itinerary-timeline">
+                  ${itineraries.map((item, idx) => `
+                    <div class="itinerary-day-item">
+                      <div class="itinerary-day-dot">${item.day_number || idx + 1}</div>
+                      <h3 class="itinerary-day-title">${escapeHTML(item.title || `Ngày ${idx + 1}`)}</h3>
+                      <div class="itinerary-day-desc">${escapeHTML(item.description || '')}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Inclusions & Exclusions -->
+              <div style="background: #ffffff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm);">
+                <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 1rem;">Dịch vụ bao gồm trong tour</h3>
+                <div class="service-tags-list" style="margin-bottom: 1.5rem;">
+                  ${services.map(s => `<span class="service-tag">✓ ${escapeHTML(s)}</span>`).join('')}
+                  <span class="service-tag">✓ Nước uống đóng chai hàng ngày</span>
+                  <span class="service-tag">✓ Hướng dẫn viên suốt tuyến</span>
+                </div>
+
+                <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.75rem;">Không bao gồm</h3>
+                <ul style="font-size: 0.875rem; color: var(--color-muted); line-height: 1.8; list-style: disc; padding-left: 1.25rem;">
+                  <li>Chi phí cá nhân ngoài chương trình (giặt ủi, điện thoại, minibar...).</li>
+                  <li>Thuế VAT và tiền tip cho hướng dẫn viên / tài xế.</li>
+                  <li>Phụ thu phòng đơn đối với khách đi 1 mình (nếu có).</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Right Booking Summary Card -->
+            <aside class="detail-sidebar-card">
+              <div style="margin-bottom: 1.25rem;">
+                <span class="tour-price-label">Giá trọn gói / khách</span>
+                <div class="tour-price-value" style="font-size: 1.75rem; margin-top: 0.25rem;">
+                  ${formatVND(tour.price)}
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="tour-traveler-qty">Số lượng khách</label>
+                <div class="qty-control" style="width: 100%; justify-content: space-between; height: 38px;">
+                  <button type="button" class="qty-btn" id="tour-qty-minus" style="width: 42px; height: 100%;">-</button>
+                  <input type="number" id="tour-traveler-qty" class="qty-input" value="${travelerCount}" min="1" max="20" style="width: 60px; height: 100%;" readonly />
+                  <button type="button" class="qty-btn" id="tour-qty-plus" style="width: 42px; height: 100%;">+</button>
+                </div>
+              </div>
+
+              <div style="border-top: 1px dashed var(--color-border); padding-top: 1rem; margin-top: 1rem; margin-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-weight: 700; font-size: 1rem;">Tổng dự kiến:</span>
+                  <span style="font-size: 1.4rem; font-weight: 800; color: var(--color-accent);">
+                    ${formatVND(tour.price * travelerCount)}
+                  </span>
+                </div>
+                <div style="font-size: 0.75rem; color: var(--color-muted); text-align: right; margin-top: 0.25rem;">(Bao gồm toàn bộ lịch trình)</div>
+              </div>
+
+              <button id="book-tour-btn" class="btn btn-accent btn-lg btn-block">
+                🛒 Chọn tour này
+              </button>
+
+              <div style="margin-top: 1rem; text-align: center;">
+                <a href="tours.html" class="btn btn-secondary btn-sm btn-block">Xem thêm các tour khác</a>
+              </div>
+            </aside>
+          </div>
+        `;
+
+        // Attach listeners
+        const minusBtn = document.getElementById('tour-qty-minus');
+        const plusBtn = document.getElementById('tour-qty-plus');
+
+        if (minusBtn && plusBtn) {
+          minusBtn.addEventListener('click', () => {
+            if (travelerCount > 1) {
+              travelerCount--;
+              renderTour();
+            }
+          });
+
+          plusBtn.addEventListener('click', () => {
+            if (travelerCount < 20) {
+              travelerCount++;
+              renderTour();
+            }
+          });
+        }
+
+        const bookBtn = document.getElementById('book-tour-btn');
+        if (bookBtn) {
+          bookBtn.addEventListener('click', () => {
+            addToCart({
+              item_type: 'tour',
+              tour_id: tour.id,
+              title: tour.name,
+              subtitle: `${tour.days} Ngày ${tour.nights} Đêm | Khởi hành: ${tour.departure_point}`,
+              image: tour.thumbnail_url,
+              unit_price: tour.price,
+              quantity: travelerCount,
+              metadata: {
+                tour_name: tour.name,
+                departure_date: tour.departure_date,
+                days: tour.days
+              }
+            });
+
+            setTimeout(() => {
+              window.location.href = 'cart.html';
+            }, 600);
+          });
+        }
+      };
+
+      renderTour();
+    });
+  </script>
+</body>
+</html>

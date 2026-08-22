@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý vé của tôi — TravelViet</title>
+  <meta name="description" content="Quản lý và tra cứu toàn bộ danh sách vé máy bay và tour du lịch đã đặt của bạn tại TravelViet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <style>
+    .booking-card {
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: all var(--transition-fast);
+    }
+    .booking-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-primary);
+    }
+    .booking-card-header {
+      background: var(--color-bg-soft);
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .booking-card-body {
+      padding: 1.5rem;
+    }
+    .booking-item-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px dashed var(--color-border);
+    }
+    .booking-item-detail:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .booking-card-footer {
+      padding: 1rem 1.5rem;
+      background: #ffffff;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .user-profile-banner {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    @media print {
+      .site-header, .site-footer, .breadcrumb-nav, .user-profile-banner, .booking-card-footer {
+        display: none !important;
+      }
+      .booking-card {
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-brand">
+        ✈ Du Lịch Việt <span>TravelViet</span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="flights.html" class="nav-link">Vé máy bay</a>
+        <a href="tours.html" class="nav-link">Tour du lịch</a>
+        <a href="my-bookings.html" class="nav-link active">Vé của tôi</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="cart-button-link" aria-label="Giỏ hàng">
+          🛒
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <div id="header-user-actions"></div>
+        <button class="mobile-menu-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb-nav">
+    <div class="container">
+      <ul class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+        <li class="breadcrumb-separator">/</li>
+        <li class="breadcrumb-item active">Quản lý vé của tôi</li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="section">
+    <div class="container">
+      <!-- User Profile Banner -->
+      <div id="user-profile-banner" class="user-profile-banner">
+        <div style="display: flex; align-items: center; gap: 1.25rem;">
+          <img id="my-user-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80" alt="Avatar" style="width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 3px solid #ffffff;" />
+          <div>
+            <h2 id="my-user-name" style="font-size: 1.4rem; color: #ffffff; margin-bottom: 0.25rem;">Họ và tên</h2>
+            <div id="my-user-email" style="opacity: 0.9; font-size: 0.875rem;">email@domain.com</div>
+            <div id="my-user-phone" style="opacity: 0.9; font-size: 0.875rem;">SĐT: 0901234567</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <div style="background: rgba(255, 255, 255, 0.2); padding: 0.75rem 1.25rem; border-radius: var(--radius-md); text-align: center;">
+            <div style="font-size: 0.75rem; text-transform: uppercase;">Tổng vé & Tour</div>
+            <div id="my-total-bookings-count" style="font-size: 1.5rem; font-weight: 800;">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bookings List Header -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h1 style="font-size: 1.6rem; font-weight: 800; color: var(--color-text);">Lịch sử & Quản lý vé đã đặt</h1>
+          <p style="color: var(--color-muted); font-size: 0.875rem; margin-top: 0.25rem;">
+            Tất cả các đơn đặt vé máy bay và tour du lịch được lưu trữ an toàn trong tài khoản của bạn.
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem;">
+          <a href="flights.html" class="btn btn-sm btn-primary">➕ Đặt thêm vé máy bay</a>
+          <a href="tours.html" class="btn btn-sm btn-accent">➕ Đặt thêm Tour</a>
+        </div>
+      </div>
+
+      <!-- Bookings List Container -->
+      <div id="my-bookings-list-container">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 Du Lịch Việt — TravelViet. Tất cả quyền được bảo lưu.</div>
+        <div>Hỗ trợ trực tuyến: 1900 6868</div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module">
+    import { requireAuth } from './js/auth.js';
+    import { getUserBookings } from './js/data.js';
+    import { formatVND, formatDateVN, escapeHTML } from './js/utils.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = requireAuth();
+      if (!user) return;
+
+      // Populate user info
+      document.getElementById('my-user-name').textContent = user.full_name || user.username;
+      document.getElementById('my-user-email').textContent = user.email || '';
+      document.getElementById('my-user-phone').textContent = user.phone ? `Số điện thoại: ${user.phone}` : '';
+      if (user.avatar_url) {
+        document.getElementById('my-user-avatar').src = user.avatar_url;
+      }
+
+      const bookings = getUserBookings(user.id, user.email);
+      document.getElementById('my-total-bookings-count').textContent = bookings.length;
+
+      const container = document.getElementById('my-bookings-list-container');
+
+      if (bookings.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🎫</div>
+            <h3 class="empty-state-title">Bạn chưa có đơn đặt vé nào</h3>
+            <p class="empty-state-desc">Hãy khám phá các chuyến bay giá rẻ và những tour du lịch hấp dẫn để bắt đầu hành trình tuyệt vời ngay hôm nay!</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem;">
+              <a href="flights.html" class="btn btn-primary">Tìm chuyến bay ngay</a>
+              <a href="tours.html" class="btn btn-accent">Khám phá Tour</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = bookings.map(b => {
+        const emailSubject = encodeURIComponent(`[TravelViet] Tra cứu đơn đặt vé ${b.booking_code}`);
+        const emailBody = encodeURIComponent(
+          `Xin chào TravelViet,\n\n` +
+          `Tôi là ${b.customer_name} (Email: ${b.customer_email}, SĐT: ${b.customer_phone}).\n` +
+          `Tôi muốn tra cứu thông tin đơn đặt chỗ mã: ${b.booking_code}.\n` +
+          `Tổng tiền: ${formatVND(b.total_amount)}\n\n` +
+          `Trân trọng!`
+        );
+        const mailtoLink = `mailto:support@travelviet.demo?subject=${emailSubject}&body=${emailBody}`;
+
+        return `
+          <div class="booking-card">
+            <div class="booking-card-header">
+              <div>
+                <span style="font-size: 0.75rem; color: var(--color-muted);">Mã đơn đặt chỗ:</span>
+                <div style="font-size: 1.15rem; font-weight: 800; color: var(--color-primary);">${escapeHTML(b.booking_code)}</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span style="font-size: 0.85rem; color: var(--color-muted);">Ngày đặt: ${formatDateVN(b.created_at, true)}</span>
+                <span class="badge badge-success">✓ Đã xác nhận</span>
+              </div>
+            </div>
+
+            <div class="booking-card-body">
+              <div style="font-size: 0.85rem; font-weight: 700; color: var(--color-text-secondary); margin-bottom: 0.75rem;">
+                Chi tiết dịch vụ (${b.items.length}):
+              </div>
+
+              ${b.items.map((item, idx) => `
+                <div class="booking-item-detail">
+                  <img src="${escapeHTML(item.image || 'https://images.unsplash.com/photo-1528127269322-539801943592?w=150&auto=format&fit=crop&q=80')}" alt="${escapeHTML(item.title)}" style="width: 64px; height: 48px; border-radius: var(--radius-sm); object-fit: cover;" />
+                  <div style="flex: 1;">
+                    <div style="font-weight: 700; font-size: 0.95rem;">${escapeHTML(item.title)}</div>
+                    <div style="font-size: 0.8rem; color: var(--color-muted);">${escapeHTML(item.subtitle || '')}</div>
+                    <div style="font-size: 0.75rem; color: var(--color-primary); margin-top: 0.2rem;">
+                      Loại: <strong>${item.item_type === 'flight' ? 'Vé máy bay' : 'Tour du lịch'}</strong>
+                    </div>
+                  </div>
+                  <div style="text-align: right;">
+                    <div style="font-size: 0.85rem; color: var(--color-muted);">Số lượng: <strong>x${item.quantity}</strong></div>
+                    <div style="font-weight: 800; color: var(--color-accent); font-size: 1rem;">${formatVND(item.unit_price * item.quantity)}</div>
+                  </div>
+                </div>
+              `).join('')}
+
+              <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px dashed var(--color-border); font-size: 0.85rem; color: var(--color-text-secondary); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.5rem;">
+                <div>Hành khách đặt: <strong>${escapeHTML(b.customer_name)}</strong></div>
+                <div>Số điện thoại: <strong>${escapeHTML(b.customer_phone)}</strong></div>
+                <div>Email: <strong>${escapeHTML(b.customer_email)}</strong></div>
+                <div>Ghi chú: <em>${escapeHTML(b.notes || 'Không có')}</em></div>
+              </div>
+            </div>
+
+            <div class="booking-card-footer">
+              <div>
+                <span style="font-size: 0.85rem; color: var(--color-muted);">Tổng thanh toán:</span>
+                <span style="font-size: 1.3rem; font-weight: 800; color: var(--color-accent); margin-left: 0.5rem;">
+                  ${formatVND(b.total_amount)}
+                </span>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem;">
+                <a href="${mailtoLink}" class="btn btn-sm btn-secondary">
+                  ✉ Gửi email xác nhận
+                </a>
+                <button type="button" class="btn btn-sm btn-secondary print-ticket-btn">
+                  🖨 In vé / Hóa đơn
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Print ticket handler
+      container.querySelectorAll('.print-ticket-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          window.print();
+        });
+      });
+    });
+  </script>
+</body>
+</html>

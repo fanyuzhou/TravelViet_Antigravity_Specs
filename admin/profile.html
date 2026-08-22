@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ sơ Quản trị — TravelViet Quản Trị</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        ✈ Du Lịch Việt <span>Admin</span>
+      </div>
+
+      <nav class="admin-nav">
+        <div class="admin-nav-group-title">Tổng quan</div>
+        <a href="index.html" class="admin-nav-link">
+          📊 Bảng điều khiển
+        </a>
+
+        <div class="admin-nav-group-title">Quản lý Tour</div>
+        <a href="tours.html" class="admin-nav-link">
+          🏖 Danh sách Tour
+        </a>
+        <a href="tour-form.html" class="admin-nav-link">
+          ➕ Thêm Tour mới
+        </a>
+
+        <div class="admin-nav-group-title">Quản lý Chuyến bay</div>
+        <a href="flights.html" class="admin-nav-link">
+          ✈ Danh sách Chuyến bay
+        </a>
+        <a href="flight-form.html" class="admin-nav-link">
+          ➕ Thêm Chuyến bay mới
+        </a>
+
+        <div class="admin-nav-group-title">Hệ thống</div>
+        <a href="profile.html" class="admin-nav-link active">
+          👤 Hồ sơ Quản trị
+        </a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <a href="../index.html" class="btn btn-sm btn-secondary" style="color: #ffffff; background: #1f2937; border-color: #374151;">
+          🌐 Về trang khách hàng
+        </a>
+        <a href="#" id="admin-logout-btn" class="btn btn-sm btn-danger">
+          Đăng xuất
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <h1 class="admin-page-title">Hồ sơ Quản trị viên</h1>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <img id="admin-user-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="user-avatar" />
+          <div>
+            <div id="admin-user-name" style="font-weight: 700; font-size: 0.875rem;">Quản Trị Viên</div>
+            <div style="font-size: 0.75rem; color: var(--color-muted);">Vai trò: Quản trị cấp cao</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="admin-card" style="max-width: 700px;">
+          <form id="admin-profile-form">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="profile-username">Tên đăng nhập (Cố định)</label>
+                <input type="text" id="profile-username" class="form-control" readonly style="background: var(--color-bg-soft);" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="profile-role">Vai trò</label>
+                <input type="text" id="profile-role" class="form-control" value="Quản trị viên hệ thống (Admin)" readonly style="background: var(--color-bg-soft);" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="profile-name">Họ và tên *</label>
+                <input type="text" id="profile-name" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="profile-email">Email liên hệ *</label>
+                <input type="email" id="profile-email" class="form-control" required />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="profile-phone">Số điện thoại</label>
+                <input type="tel" id="profile-phone" class="form-control" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="profile-country">Quốc gia</label>
+                <input type="text" id="profile-country" class="form-control" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="profile-avatar">URL Ảnh đại diện</label>
+              <input type="url" id="profile-avatar" class="form-control" placeholder="https://images.unsplash.com/..." />
+            </div>
+
+            <div style="border-top: 1px solid var(--color-border); padding-top: 1.5rem; margin-top: 1.5rem; text-align: right;">
+              <button type="submit" class="btn btn-primary btn-lg">
+                💾 Cập nhật thông tin
+              </button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initAdminProfile } from '../js/admin.js';
+    document.addEventListener('DOMContentLoaded', () => {
+      initAdminProfile();
+    });
+  </script>
+</body>
+</html>

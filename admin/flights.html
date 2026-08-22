@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý Chuyến bay — TravelViet Quản Trị</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        ✈ Du Lịch Việt <span>Admin</span>
+      </div>
+
+      <nav class="admin-nav">
+        <div class="admin-nav-group-title">Tổng quan</div>
+        <a href="index.html" class="admin-nav-link">
+          📊 Bảng điều khiển
+        </a>
+
+        <div class="admin-nav-group-title">Quản lý Tour</div>
+        <a href="tours.html" class="admin-nav-link">
+          🏖 Danh sách Tour
+        </a>
+        <a href="tour-form.html" class="admin-nav-link">
+          ➕ Thêm Tour mới
+        </a>
+
+        <div class="admin-nav-group-title">Quản lý Chuyến bay</div>
+        <a href="flights.html" class="admin-nav-link active">
+          ✈ Danh sách Chuyến bay
+        </a>
+        <a href="flight-form.html" class="admin-nav-link">
+          ➕ Thêm Chuyến bay mới
+        </a>
+
+        <div class="admin-nav-group-title">Hệ thống</div>
+        <a href="profile.html" class="admin-nav-link">
+          👤 Hồ sơ Quản trị
+        </a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <a href="../index.html" class="btn btn-sm btn-secondary" style="color: #ffffff; background: #1f2937; border-color: #374151;">
+          🌐 Về trang khách hàng
+        </a>
+        <a href="#" id="admin-logout-btn" class="btn btn-sm btn-danger">
+          Đăng xuất
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <h1 class="admin-page-title">Quản lý Chuyến bay</h1>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <img id="admin-user-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="user-avatar" />
+          <div>
+            <div id="admin-user-name" style="font-weight: 700; font-size: 0.875rem;">Quản Trị Viên</div>
+            <div style="font-size: 0.75rem; color: var(--color-muted);">Vai trò: Quản trị cấp cao</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <span id="admin-flights-count" class="badge badge-primary" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">
+                Tổng cộng: 0 chuyến bay
+              </span>
+            </div>
+
+            <div class="admin-card-actions">
+              <input type="text" id="admin-flight-search" class="form-control" placeholder="Tìm số hiệu, hãng, sân bay..." style="width: 260px;" />
+              <a href="flight-form.html" class="btn btn-primary">
+                ➕ Thêm Chuyến bay mới
+              </a>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Hãng hàng không</th>
+                  <th>Số hiệu</th>
+                  <th>Chặng bay</th>
+                  <th>Giờ cất cánh</th>
+                  <th>Giờ hạ cánh</th>
+                  <th>Thời gian</th>
+                  <th>Giá vé từ</th>
+                  <th>Hành động</th>
+                </tr>
+              </thead>
+              <tbody id="admin-flights-tbody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div id="admin-flights-pagination" class="pagination"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initAdminFlights } from '../js/admin.js';
+    document.addEventListener('DOMContentLoaded', () => {
+      initAdminFlights();
+    });
+  </script>
+</body>
+</html>
