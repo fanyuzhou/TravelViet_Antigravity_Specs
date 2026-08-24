@@ -105,8 +105,8 @@ export function createTour(tourData) {
     thumbnail_url: tourData.thumbnail_url || 'https://images.unsplash.com/photo-1528127269322-539801943592?w=600&h=400&auto=format&fit=crop&q=80',
     departure_point: tourData.departure_point || '',
     destination: tourData.destination || '',
-    departure_date: tourData.departure_date || '',
-    return_date: tourData.return_date || '',
+    departure_date: tourData.departure_date || null,
+    return_date: tourData.return_date || null,
     days: Number(tourData.days) || 1,
     nights: Number(tourData.nights) || 0,
     airline_id: Number(tourData.airline_id) || 1,
@@ -117,13 +117,13 @@ export function createTour(tourData) {
     services_json: typeof tourData.services_json === 'string' ? tourData.services_json : JSON.stringify(tourData.services_json || []),
     description: tourData.description || '',
     featured: tourData.featured ? 1 : 0,
-    itineraries: tourData.itineraries || [],
     created_at: now,
     updated_at: now
   };
 
   db.data.tours.unshift(newTour);
   db.saveToStorage();
+  db.syncRecord('tours', newTour);
   return newTour;
 }
 
@@ -147,6 +147,7 @@ export function updateTour(id, tourData) {
 
   db.data.tours[index] = updated;
   db.saveToStorage();
+  db.syncRecord('tours', updated);
   return updated;
 }
 
@@ -155,6 +156,7 @@ export function deleteTour(id) {
   if (index === -1) return false;
   db.data.tours.splice(index, 1);
   db.saveToStorage();
+  db.deleteRecord('tours', id);
   return true;
 }
 
@@ -286,8 +288,8 @@ export function createFlight(flightData) {
     flight_number: flightData.flight_number || '',
     departure_airport_id: Number(flightData.departure_airport_id) || 1,
     arrival_airport_id: Number(flightData.arrival_airport_id) || 2,
-    departure_at: flightData.departure_at || '',
-    arrival_at: flightData.arrival_at || '',
+    departure_at: flightData.departure_at || now,
+    arrival_at: flightData.arrival_at || now,
     duration_minutes: Number(flightData.duration_minutes) || 120,
     stops: Number(flightData.stops) || 0,
     aircraft_type: flightData.aircraft_type || 'Airbus A321',
@@ -303,7 +305,7 @@ export function createFlight(flightData) {
   // Add Economy Fare
   let fareId = db.data.flight_fares.length ? Math.max(...db.data.flight_fares.map(fare => fare.id)) + 1 : 1;
   if (flightData.economyPrice) {
-    db.data.flight_fares.push({
+    const ecoFare = {
       id: fareId++,
       flight_id: newFlightId,
       cabin: 'economy',
@@ -311,12 +313,14 @@ export function createFlight(flightData) {
       baggage: flightData.economyBaggage || '23kg gửi + 7kg xách tay',
       seat_selection: 0,
       meal: 1
-    });
+    };
+    db.data.flight_fares.push(ecoFare);
+    db.syncRecord('flight_fares', ecoFare);
   }
 
   // Add Business Fare
   if (flightData.businessPrice) {
-    db.data.flight_fares.push({
+    const busFare = {
       id: fareId++,
       flight_id: newFlightId,
       cabin: 'business',
@@ -324,10 +328,13 @@ export function createFlight(flightData) {
       baggage: flightData.businessBaggage || '32kg gửi + 14kg xách tay + Phòng chờ thương gia',
       seat_selection: 1,
       meal: 1
-    });
+    };
+    db.data.flight_fares.push(busFare);
+    db.syncRecord('flight_fares', busFare);
   }
 
   db.saveToStorage();
+  db.syncRecord('flights', newFlight);
   return newFlight;
 }
 
@@ -356,6 +363,7 @@ export function updateFlight(id, flightData) {
     const ecoFare = db.data.flight_fares.find(f => f.flight_id === Number(id) && f.cabin === 'economy');
     if (ecoFare) {
       ecoFare.price = Number(flightData.economyPrice);
+      db.syncRecord('flight_fares', ecoFare);
     }
   }
 
@@ -363,10 +371,12 @@ export function updateFlight(id, flightData) {
     const busFare = db.data.flight_fares.find(f => f.flight_id === Number(id) && f.cabin === 'business');
     if (busFare) {
       busFare.price = Number(flightData.businessPrice);
+      db.syncRecord('flight_fares', busFare);
     }
   }
 
   db.saveToStorage();
+  db.syncRecord('flights', updated);
   return updated;
 }
 
@@ -378,6 +388,7 @@ export function deleteFlight(id) {
   // delete associated fares
   db.data.flight_fares = db.data.flight_fares.filter(fare => fare.flight_id !== Number(id));
   db.saveToStorage();
+  db.deleteRecord('flights', id);
   return true;
 }
 
@@ -398,13 +409,18 @@ export function createBooking(bookingData) {
     total_amount: Number(bookingData.total_amount) || 0,
     currency: 'VND',
     status: 'completed',
-    created_at: now,
+    created_at: now
+  };
+
+  const bookingToStore = {
+    ...newBooking,
     items: bookingData.items || []
   };
 
-  db.data.bookings.unshift(newBooking);
+  db.data.bookings.unshift(bookingToStore);
   db.saveToStorage();
-  return newBooking;
+  db.syncRecord('bookings', newBooking);
+  return bookingToStore;
 }
 
 export function getBookings(page = 1, limit = 20) {
@@ -534,7 +550,6 @@ export function createUser(userData) {
     full_name: userData.full_name || '',
     email: userData.email || '',
     phone: userData.phone || '',
-    address: userData.address || '',
     country: userData.country || 'Việt Nam',
     role: 'user', // strictly normal user
     avatar_url: userData.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
@@ -544,6 +559,7 @@ export function createUser(userData) {
 
   db.data.users.push(newUser);
   db.saveToStorage();
+  db.syncRecord('users', newUser);
   return newUser;
 }
 
@@ -559,5 +575,6 @@ export function updateUserProfile(userId, profileData) {
   user.updated_at = new Date().toISOString();
 
   db.saveToStorage();
+  db.syncRecord('users', user);
   return user;
 }

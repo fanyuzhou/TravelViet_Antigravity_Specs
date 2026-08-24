@@ -1,7 +1,14 @@
 /**
  * TravelViet - Database & Storage Adapter
- * Implements SQLite in-browser with LocalStorage demo persistence fallback
+ * Connects to Supabase Cloud Database with LocalStorage demo persistence fallback
  */
+
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://ggcbbafavwdvynlgwtvp.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_uKqMv1im1ejvpAc6h2rGlw_r-sM4YH6';
+
+export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const STORAGE_KEY = 'TRAVELVIET_DB_STORE_V1';
 
@@ -732,6 +739,7 @@ const SEED_BOOKINGS = [
 class DatabaseStore {
   constructor() {
     this.data = this.loadFromStorage();
+    this.initSupabase();
   }
 
   loadFromStorage() {
@@ -760,6 +768,86 @@ class DatabaseStore {
     return initialData;
   }
 
+  async initSupabase() {
+    try {
+      // Load tables from Supabase Cloud Database
+      const [
+        { data: users },
+        { data: airlines },
+        { data: airports },
+        { data: flights },
+        { data: flightFares },
+        { data: tours },
+        { data: bookings }
+      ] = await Promise.all([
+        supabase.from('users').select('*'),
+        supabase.from('airlines').select('*'),
+        supabase.from('airports').select('*'),
+        supabase.from('flights').select('*'),
+        supabase.from('flight_fares').select('*'),
+        supabase.from('tours').select('*'),
+        supabase.from('bookings').select('*')
+      ]);
+
+      let updated = false;
+
+      if (users && users.length > 0) { this.data.users = users; updated = true; }
+      if (airlines && airlines.length > 0) { this.data.airlines = airlines; updated = true; }
+      if (airports && airports.length > 0) { this.data.airports = airports; updated = true; }
+      if (flights && flights.length > 0) { this.data.flights = flights; updated = true; }
+      if (flightFares && flightFares.length > 0) { this.data.flight_fares = flightFares; updated = true; }
+      if (tours && tours.length > 0) { this.data.tours = tours; updated = true; }
+      if (bookings && bookings.length > 0) { this.data.bookings = bookings; updated = true; }
+
+      if (updated) {
+        this.saveToStorage();
+        console.log('✅ Supabase cloud database connected & synchronized.');
+      } else {
+        console.log('⚡ Supabase database active. Attempting automatic seed upload...');
+        this.seedSupabase();
+      }
+    } catch (err) {
+      console.warn('⚠️ Supabase connection warning (using local persistence fallback):', err);
+    }
+  }
+
+  async seedSupabase() {
+    try {
+      await supabase.from('airports').upsert(SEED_AIRPORTS);
+      await supabase.from('airlines').upsert(SEED_AIRLINES);
+      await supabase.from('users').upsert(SEED_USERS);
+      console.log('✅ Seed data uploaded to Supabase.');
+    } catch (e) {
+      console.warn('Failed auto-seeding Supabase:', e);
+    }
+  }
+
+  async syncRecord(tableName, record) {
+    try {
+      const { data, error } = await supabase.from(tableName).upsert(record).select();
+      if (error) {
+        console.warn(`Supabase sync failed for table ${tableName}:`, error.message);
+      } else {
+        console.log(`Supabase synced ${tableName}:`, data);
+      }
+    } catch (err) {
+      console.warn(`Supabase sync error on ${tableName}:`, err);
+    }
+  }
+
+  async deleteRecord(tableName, id) {
+    try {
+      const { error } = await supabase.from(tableName).delete().eq('id', id);
+      if (error) {
+        console.warn(`Supabase delete failed for table ${tableName}:`, error.message);
+      } else {
+        console.log(`Supabase deleted record ${id} from ${tableName}`);
+      }
+    } catch (err) {
+      console.warn(`Supabase delete error on ${tableName}:`, err);
+    }
+  }
+
   saveToStorage(dataToSave = this.data) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
@@ -775,3 +863,4 @@ class DatabaseStore {
 }
 
 export const db = new DatabaseStore();
+
